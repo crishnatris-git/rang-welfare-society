@@ -510,7 +510,18 @@ export const STATIC_GALLERY_PHOTOS: StaticGalleryPhoto[] = [
   },
 ];
 
-export const OFFICIAL_PUBLICATIONS = [
+export const OFFICIAL_PUBLICATIONS: Array<{
+  id: string;
+  title: string;
+  year: string;
+  category: string;
+  pages: string;
+  description: string;
+  documentUrl: string;
+  coverUrl: string;
+  coverAspect: 'portrait' | 'landscape';
+  downloadFilename: string;
+}> = [
   {
     id: 'pub-jubilee-digital',
     title: 'Rang — The 9 Colours (Silver Jubilee Magazine — Final Digital Edition)',
@@ -521,7 +532,34 @@ export const OFFICIAL_PUBLICATIONS = [
       'The official final illustrated Silver Jubilee Commemorative Magazine celebrating 25 years of Rang Welfare Society (2001–2026), featuring official messages, Rang: The 9 Colours, the Silver Jubilee Monolith, Founders & Pioneers, Community Voices, Poetry & Nyishi Riddles, Self-Help Groups, Rang Helping Hand, Rang Vision 2047, and the Photo Gallery.',
     documentUrl: ASSETS.publications.digitalMagazinePdf,
     coverUrl: ASSETS.publications.coverFront,
+    coverAspect: 'portrait',
     downloadFilename: 'Rang-The-9-Colours-Silver-Jubilee-Magazine-2026.pdf',
+  },
+  {
+    id: 'pub-25-years-presentation',
+    title: '25 Years of Rang Welfare Society — Silver Jubilee Presentation',
+    year: '2026',
+    category: 'Silver Jubilee Presentation',
+    pages: '25 Slides · Presented by Er. Mara Kocho, Advisor, RWS · 26 November 2026',
+    description:
+      'Official Silver Jubilee presentation tracing the origins of the Nine Clans, elders and founders, Rang’s educational and leadership firsts, the 25-year journey in five bends (1991–2026), demographic and public service milestones, Self-Help Groups, Rang Helping Hand, and the road to Rang Vision 2047.',
+    documentUrl: ASSETS.publications.silverJubileePresentationPdf,
+    coverUrl: ASSETS.publications.coverSilverJubileePresentation,
+    coverAspect: 'landscape',
+    downloadFilename: 'RWS-25-Years-Silver-Jubilee-Presentation-2026.pdf',
+  },
+  {
+    id: 'pub-vision-2047-deck',
+    title: 'Rang Vision 2047 — General Conference Presentation Deck',
+    year: '2026',
+    category: 'Conference Presentation Deck',
+    pages: '24 Slides · Presented by Er. Mara Kocho, Advisor · General Conference, November 2026',
+    description:
+      'A twenty-year community vision, roadmap, and social reform agenda in alignment with Viksit Bharat @ 2047 — detailing the Seven Values of Rang Dharma, Ten Missions, three-phase roadmap (2026–2047), first hundred days action plan, institutional governance, accountability framework, and the Nine Sankalps.',
+    documentUrl: ASSETS.publications.vision2047DeckPdf,
+    coverUrl: ASSETS.publications.coverVision2047Deck,
+    coverAspect: 'landscape',
+    downloadFilename: 'RWS-Vision-2047-Conference-Deck-2026.pdf',
   },
   {
     id: 'pub-master-manuscript',
@@ -533,6 +571,7 @@ export const OFFICIAL_PUBLICATIONS = [
       'The authoritative archival manuscript copy preserving full verbatim historical essays, landscape gazetteers, founders’ registers, community memoirs, poems, folktales, Nyishi riddles, and the Vision 2047 Resolution.',
     documentUrl: ASSETS.publications.masterTextPdf,
     coverUrl: ASSETS.publications.coverBack,
+    coverAspect: 'portrait',
     downloadFilename: 'Rang-Welfare-Society-Master-Manuscript-2026.pdf',
   },
 ];

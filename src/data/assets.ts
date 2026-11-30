@@ -6,8 +6,12 @@ export const ASSETS = {
   publications: {
     digitalMagazinePdf: '/assets/aistudio/New-Rang-Silver-Jubilee-Magazine-Final-To-Be-Uploaded_777c3750.pdf',
     masterTextPdf: '/assets/aistudio/main-rws-magazine-copy_0b5d0f3c.pdf',
+    silverJubileePresentationPdf: '/assets/aistudio/RWS_25_Years_Silver_Jubilee_Presentation_final1_37b00935.pdf',
+    vision2047DeckPdf: '/assets/aistudio/RWS_Vision_2047_Conference_Deck_f9feba95.pdf',
     coverFront: '/assets/rang/silver_jubilee_magazine_cover_2026.jpg',
     coverBack: '/assets/extracted/doc/doc_obj320_1581x2047.jpg',
+    coverSilverJubileePresentation: '/assets/rang/rws_25_years_presentation_cover.jpg',
+    coverVision2047Deck: '/assets/rang/rws_vision_2047_deck_cover.jpg',
   },
   videos: {
     heroRangVillage: '/assets/aistudio/InShot_20261121_151844974_66dfd48b.mp4',

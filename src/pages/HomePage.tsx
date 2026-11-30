@@ -322,9 +322,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2B. Official Promotional Film Video Hero */}
-      <VideoHero variant="home" />
-
       {/* 3. Nine Clans, One Rang */}
       <section className="py-16 sm:py-24 bg-[#F2ECE0] border-b border-[#E5DEC9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -946,6 +943,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 10. Official Promotional Film Video Hero */}
+      <VideoHero variant="home" />
     </div>
   );
 }
