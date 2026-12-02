@@ -37,6 +37,25 @@ import { usePageSeo } from '../utils/seo';
 
 type MediaMode = 'gallery' | 'publications' | 'newsroom' | 'news-detail' | 'events';
 
+const COMMUNITY_FILMS = [
+  {
+    id: 'YiSqdyCEU2s',
+    title: 'Students & Professionals from Rang Across India',
+    description:
+      'A collection of experiences and reflections from students and professionals of Rang who are studying, living and pursuing their careers in different parts of India. The film celebrates their journeys, aspirations, achievements and continuing connection with their homeland.',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/YiSqdyCEU2s?controls=1&rel=0&playsinline=1',
+    watchUrl: 'https://www.youtube.com/watch?v=YiSqdyCEU2s',
+  },
+  {
+    id: '4jvcUaLsJsI',
+    title: 'Between Generations — Listening Across the Gap in Nyishi Families',
+    description:
+      'A community conversation on intergenerational understanding, cultural continuity and the preservation of Nyishi language and heritage. The film explores the perspectives of different generations and highlights the importance of passing knowledge, identity and traditions to younger members of the community.',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/4jvcUaLsJsI?controls=1&rel=0&playsinline=1',
+    watchUrl: 'https://www.youtube.com/watch?v=4jvcUaLsJsI',
+  },
+] as const;
+
 interface UnifiedNewsItem {
   id: string;
   slug: string;
@@ -257,6 +276,71 @@ export function MediaHubPage({ mode = 'gallery' }: { mode?: MediaMode }) {
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <VideoHero variant="media" />
+
+          <section
+            aria-labelledby="community-films-heading"
+            className="mb-14 pb-12 border-b border-[#D8CEB8]"
+          >
+            <div className="max-w-3xl mb-8">
+              <p className="text-xs uppercase tracking-[0.18em] font-semibold text-[#8E6520]">
+                Official RWS Video Archive · YouTube Channel
+              </p>
+              <h2
+                id="community-films-heading"
+                className="mt-2 font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#143A28] leading-tight"
+              >
+                Community Films &amp; Stories
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#4A524C] leading-relaxed max-w-2xl">
+                Discover the people, experiences and cultural conversations that shape the Rang
+                community. These films document the journeys, perspectives, aspirations and shared
+                heritage of the people of Rang.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {COMMUNITY_FILMS.map((film) => (
+                <article
+                  key={film.id}
+                  className="bg-[#FDFBF6] border border-[#D8CEB8] rounded-sm overflow-hidden flex flex-col shadow-sm"
+                >
+                  <div className="relative w-full aspect-video bg-[#081910]">
+                    <iframe
+                      src={film.embedUrl}
+                      title={film.title}
+                      loading="lazy"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      className="absolute inset-0 w-full h-full border-0 block"
+                    />
+                  </div>
+
+                  <div className="px-4 sm:px-5 py-2.5 bg-[#143A28] border-t border-b border-[#B88A3E]/30 flex flex-wrap items-center justify-between gap-2 text-xs text-[#E6E0D0]">
+                    <span className="font-medium text-[#F9F6EF]">Official RWS Film</span>
+                    <a
+                      href={film.watchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-medium text-[#E3C17A] hover:text-[#F9F6EF] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>Watch on YouTube</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                    <h3 className="font-serif text-xl text-[#143A28] font-semibold leading-snug">
+                      {film.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm sm:text-[15px] text-[#4A524C] leading-relaxed flex-1">
+                      {film.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D8CEB8] pb-6">
             <div>

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 
-const DEFAULT_YOUTUBE_VIDEO_ID = '0n4O8xzfkSw';
+const DEFAULT_YOUTUBE_VIDEO_ID = 'HWTcawmX4X0';
 
 export interface VideoHeroProps {
   /** Visual framing tailored to either the Home landing page or the Media Hub archive */
@@ -86,7 +86,7 @@ export function VideoHero({
           <div className="relative w-full aspect-video bg-[#081910]">
             <iframe
               src={embedUrl}
-              title="Rang Welfare Society — Official Silver Jubilee Promotional Film"
+              title="NGULU ATO | Official Rang Welfare Society Promotional Film"
               loading="lazy"
               allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
               allowFullScreen
