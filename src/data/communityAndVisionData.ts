@@ -536,6 +536,19 @@ export const OFFICIAL_PUBLICATIONS: Array<{
     downloadFilename: 'Rang-The-9-Colours-Silver-Jubilee-Magazine-2026.pdf',
   },
   {
+    id: 'pub-vision-2047-document',
+    title: 'Rang Vision 2047 — A Twenty-Year Community Vision, Roadmap and Social Reform Agenda',
+    year: '2026',
+    category: 'Official Vision Document',
+    pages: '28 Pages · General Conference, November 2026 · Presented by Mara Kocho, Advisor',
+    description:
+      'The complete Silver Jubilee Vision 2047 framework aligned with Viksit Bharat @ 2047 — containing the Advisor’s Message, Preamble, Rang Dharma values, Ten Missions, Social Reform Agenda, indicative 2047 Scorecard, three-phase roadmap (2026–2047), Governance Architecture, Resource Mobilisation, Nine Sankalps, Government Schemes Convergence Map, and Baseline Survey Framework.',
+    documentUrl: ASSETS.publications.vision2047DocumentPdf,
+    coverUrl: ASSETS.publications.coverVision2047Document,
+    coverAspect: 'portrait',
+    downloadFilename: 'RWS-Vision-2047-Official-Document-2026.pdf',
+  },
+  {
     id: 'pub-25-years-presentation',
     title: '25 Years of Rang Welfare Society — Silver Jubilee Presentation',
     year: '2026',
