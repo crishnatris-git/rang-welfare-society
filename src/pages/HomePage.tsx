@@ -12,6 +12,7 @@ import {
   Calendar,
   Pause,
   Play,
+  Images,
 } from 'lucide-react';
 import { ASSETS } from '../data/assets';
 import { NINE_CLANS } from '../data/rangEncyclopedia';
@@ -946,6 +947,37 @@ export function HomePage() {
 
       {/* 10. Official Promotional Film Video Hero */}
       <VideoHero variant="home" />
+
+      {/* 11. Official Photo Gallery Archive Card */}
+      <section className="py-14 sm:py-20 bg-[#F9F6EF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden bg-[#143A28] text-[#F9F6EF] border border-[#B88A3E]/65 rounded-sm p-8 sm:p-12 lg:p-14 shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 lg:gap-12">
+            <div className="flex flex-col sm:flex-row items-start gap-5 sm:gap-6 max-w-3xl">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-sm bg-[#B88A3E]/15 border border-[#B88A3E]/55 flex items-center justify-center shrink-0">
+                <Images className="w-7 h-7 sm:w-8 sm:h-8 text-[#E3C17A]" />
+              </div>
+              <div>
+                <p className="text-xs sm:text-sm uppercase tracking-[0.18em] text-[#E3C17A] font-semibold">
+                  Full Photographic Collection
+                </p>
+                <h2 className="mt-2 font-serif text-2xl sm:text-3xl lg:text-4xl text-[#F9F6EF] font-semibold leading-tight">
+                  Official Photo Gallery
+                </h2>
+                <p className="mt-3 text-base sm:text-lg text-[#E6E0D0] leading-relaxed">
+                  Explore and access the complete collection of photographs from Rang Welfare Society&apos;s activities, events and programmes.
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://rangwelfaresociety.com/media/gallery"
+              className="inline-flex items-center gap-2.5 px-7 py-4 bg-[#B88A3E] hover:bg-[#C99B4E] text-[#0E2418] text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] rounded-sm transition-colors shadow-sm whitespace-nowrap shrink-0"
+            >
+              <span>Open Photo Gallery</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
