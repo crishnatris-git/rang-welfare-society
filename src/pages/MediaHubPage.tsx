@@ -342,6 +342,34 @@ export function MediaHubPage({ mode = 'gallery' }: { mode?: MediaMode }) {
             </div>
           </section>
 
+          <div className="mb-12 bg-[#143A28] text-[#F9F6EF] border border-[#B88A3E]/55 rounded-sm p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="flex items-start gap-4 max-w-2xl">
+              <div className="w-11 h-11 rounded-sm bg-[#B88A3E]/15 border border-[#B88A3E]/50 flex items-center justify-center shrink-0 mt-0.5">
+                <Images className="w-5 h-5 text-[#E3C17A]" />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.16em] text-[#E3C17A] font-medium">
+                  Full Photographic Collection
+                </p>
+                <h2 className="mt-1 font-serif text-xl sm:text-2xl text-[#F9F6EF] font-semibold leading-snug">
+                  Community Photo Archive
+                </h2>
+                <p className="mt-2 text-sm sm:text-[15px] text-[#E6E0D0] leading-relaxed">
+                  Explore and access the complete collection of photographs from Rang Welfare Society&apos;s activities, events and programmes.
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://drive.google.com/drive/folders/1rcCRelGguVFoZvvEgp0Fda3sWjl6y7V8?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#B88A3E] hover:bg-[#C99B4E] text-[#0E2418] text-xs font-semibold uppercase tracking-[0.14em] rounded-sm transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Open Photo Archive</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D8CEB8] pb-6">
             <div>
               <p className="text-xs uppercase tracking-[0.16em] text-[#8E6520] font-medium">
