@@ -11,6 +11,7 @@ import {
   db,
   googleProvider,
   BOOTSTRAPPED_ADMIN_EMAIL,
+  BOOTSTRAPPED_ADMIN_DISPLAY_NAME,
 } from '../firebase';
 
 interface AuthContextValue {
@@ -18,6 +19,7 @@ interface AuthContextValue {
   isAuthReady: boolean;
   isAdmin: boolean;
   adminRole: 'admin' | 'editor' | null;
+  adminDisplayName: string | null;
   authError: string | null;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -28,6 +30,7 @@ const AuthContext = createContext<AuthContextValue>({
   isAuthReady: false,
   isAdmin: false,
   adminRole: null,
+  adminDisplayName: null,
   authError: null,
   signInWithGoogle: async () => {},
   signOut: async () => {},
@@ -38,6 +41,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAuthReady, setIsAuthReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [adminRole, setAdminRole] = useState<'admin' | 'editor' | null>(null);
+  const [adminDisplayName, setAdminDisplayName] = useState<string | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -45,20 +49,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(currentUser);
       setAuthError(null);
 
-      if (!currentUser) {
+      if (!currentUser || !currentUser.emailVerified) {
         setIsAdmin(false);
         setAdminRole(null);
+        setAdminDisplayName(null);
         setIsAuthReady(true);
         return;
       }
 
-      const emailLower = (currentUser.email || '').toLowerCase();
-      if (
-        currentUser.emailVerified &&
-        emailLower === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase()
-      ) {
+      const emailLower = (currentUser.email || '').trim().toLowerCase();
+      if (emailLower === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase()) {
         setIsAdmin(true);
         setAdminRole('admin');
+        setAdminDisplayName(BOOTSTRAPPED_ADMIN_DISPLAY_NAME);
         setIsAuthReady(true);
         return;
       }
@@ -66,18 +69,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       try {
         const adminRef = doc(db, 'admins', currentUser.uid);
         const snap = await getDoc(adminRef);
-        if (snap.exists() && currentUser.emailVerified) {
-          const data = snap.data() as { role?: string };
-          const role = data.role === 'editor' ? 'editor' : 'admin';
-          setIsAdmin(true);
-          setAdminRole(role);
+        if (snap.exists()) {
+          const data = snap.data() as {
+            role?: string;
+            email?: string;
+            displayName?: string;
+          };
+          const recordEmailLower =
+            typeof data.email === 'string' ? data.email.trim().toLowerCase() : '';
+          if (data.role === 'editor' && recordEmailLower === emailLower) {
+            setIsAdmin(true);
+            setAdminRole('editor');
+            setAdminDisplayName(
+              typeof data.displayName === 'string' && data.displayName.trim()
+                ? data.displayName.trim()
+                : currentUser.displayName || currentUser.email || null
+            );
+          } else {
+            setIsAdmin(false);
+            setAdminRole(null);
+            setAdminDisplayName(null);
+          }
         } else {
           setIsAdmin(false);
           setAdminRole(null);
+          setAdminDisplayName(null);
         }
       } catch {
         setIsAdmin(false);
         setAdminRole(null);
+        setAdminDisplayName(null);
       } finally {
         setIsAuthReady(true);
       }
@@ -114,6 +135,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthReady,
         isAdmin,
         adminRole,
+        adminDisplayName,
         authError,
         signInWithGoogle,
         signOut,

@@ -32,12 +32,21 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
+    // Sole authorised bootstrapped administrator: rangwelfaresociety@gmail.com
     function isBootstrappedAdmin() {
-      return isVerifiedUser() && request.auth.token.email == 'uddipangoswami2021@gmail.com';
+      return isVerifiedUser() && request.auth.token.email == 'rangwelfaresociety@gmail.com';
+    }
+
+    // Explicitly delegated editors only (prevents any legacy /admins/{uid} admin record from retaining access)
+    function isAuthorisedEditor() {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'editor'
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.email == request.auth.token.email;
     }
 
     function isAdmin() {
-      return isBootstrappedAdmin() || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+      return isBootstrappedAdmin() || isAuthorisedEditor();
     }
 
     function isValidStr(val, minLen, maxLen) {
@@ -318,16 +327,18 @@ service cloud.firestore {
     }
 
     match /admins/{uid} {
-      allow get: if isValidId(uid) && isVerifiedUser() && (request.auth.uid == uid || isAdmin());
+      allow get: if isValidId(uid) && isVerifiedUser() && (request.auth.uid == uid || isBootstrappedAdmin());
       allow list: if isBootstrappedAdmin();
       allow create: if isVerifiedUser() && isValidId(uid) && isValidAdminRecord(incoming())
+        && incoming().role == 'editor'
         && incoming().createdAt == request.time
-        && isAdmin();
+        && isBootstrappedAdmin();
       allow update: if isVerifiedUser() && isValidId(uid) && isValidAdminRecord(incoming())
+        && incoming().role == 'editor'
         && incoming().createdAt == existing().createdAt
         && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'displayName'])
-        && isAdmin();
-      allow delete: if isValidId(uid) && isAdmin();
+        && isBootstrappedAdmin();
+      allow delete: if isValidId(uid) && isBootstrappedAdmin();
     }
   }
 }
