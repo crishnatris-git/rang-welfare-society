@@ -10,8 +10,9 @@ import {
   auth,
   db,
   googleProvider,
-  BOOTSTRAPPED_ADMIN_EMAIL,
-  BOOTSTRAPPED_ADMIN_DISPLAY_NAME,
+  BOOTSTRAPPED_ADMIN_EMAILS,
+  PRIMARY_ADMIN_EMAIL,
+  PRIMARY_ADMIN_DISPLAY_NAME,
 } from '../firebase';
 
 interface AuthContextValue {
@@ -58,10 +59,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       const emailLower = (currentUser.email || '').trim().toLowerCase();
-      if (emailLower === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase()) {
+      const isBootstrappedAdmin = BOOTSTRAPPED_ADMIN_EMAILS.some(
+        (email) => email.toLowerCase() === emailLower
+      );
+      if (isBootstrappedAdmin) {
+        const displayName =
+          emailLower === PRIMARY_ADMIN_EMAIL.toLowerCase()
+            ? PRIMARY_ADMIN_DISPLAY_NAME
+            : currentUser.displayName?.trim() ||
+              currentUser.email?.trim() ||
+              'RWS Administrator';
         setIsAdmin(true);
         setAdminRole('admin');
-        setAdminDisplayName(BOOTSTRAPPED_ADMIN_DISPLAY_NAME);
+        setAdminDisplayName(displayName);
         setIsAuthReady(true);
         return;
       }

@@ -9,8 +9,13 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const BOOTSTRAPPED_ADMIN_EMAIL = 'rangwelfaresociety@gmail.com';
-export const BOOTSTRAPPED_ADMIN_DISPLAY_NAME = 'Rang Welfare Society';
+export const BOOTSTRAPPED_ADMIN_EMAILS = [
+  'rangwelfaresociety@gmail.com',
+  'mkocho@gmail.com',
+] as const;
+
+export const PRIMARY_ADMIN_EMAIL = 'rangwelfaresociety@gmail.com';
+export const PRIMARY_ADMIN_DISPLAY_NAME = 'Rang Welfare Society';
 
 export enum OperationType {
   CREATE = 'create',

@@ -32,9 +32,13 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
-    // Sole authorised bootstrapped administrator: rangwelfaresociety@gmail.com
+    // Authorised bootstrapped administrators
     function isBootstrappedAdmin() {
-      return isVerifiedUser() && request.auth.token.email == 'rangwelfaresociety@gmail.com';
+      return isVerifiedUser()
+        && request.auth.token.email in [
+          'rangwelfaresociety@gmail.com',
+          'mkocho@gmail.com'
+        ];
     }
 
     // Explicitly delegated editors only (prevents any legacy /admins/{uid} admin record from retaining access)

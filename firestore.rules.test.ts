@@ -37,8 +37,9 @@ test('all writes enforce request.time and isValidId path hardening', () => {
   assert.ok(rules.includes('isValidId(submissionId)'));
 });
 
-test('sole bootstrapped admin is rangwelfaresociety@gmail.com and legacy admin records are blocked', () => {
-  assert.ok(rules.includes("request.auth.token.email == 'rangwelfaresociety@gmail.com'"));
+test('bootstrapped admins are rangwelfaresociety@gmail.com and mkocho@gmail.com and legacy admin records are blocked', () => {
+  assert.ok(rules.includes("'rangwelfaresociety@gmail.com'"));
+  assert.ok(rules.includes("'mkocho@gmail.com'"));
   assert.equal(rules.includes('uddipangoswami2021@gmail.com'), false);
   assert.ok(rules.includes("data.role == 'editor'"));
   assert.ok(rules.includes('data.email == request.auth.token.email'));
